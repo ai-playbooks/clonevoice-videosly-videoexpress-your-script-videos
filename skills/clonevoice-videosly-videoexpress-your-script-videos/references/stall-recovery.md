@@ -28,7 +28,7 @@ At each `pollAfterSec`, record the time, `status`, `step` and all three voiceove
 - A poll that errors or lacks these fields proves nothing. Poll again.
 - Slow is not stalled: a ten-take film took 13.5 minutes in testing and finished on its own.
 
-**At 5 minutes with no change**, open CloneVoice **My Audio** (`app.clonevoice.ai/audio`, newest first, 20 per page). Match every expected take of this attempt one to one: the row's first words equal the start of the narration line, and its "Created" time fits this attempt's submit time. A replacement uses the same words, so the time is what tells attempts apart. Write down when all matched takes first show **Completed**.
+**At 5 minutes with no change**, open CloneVoice **My Audio** (`app.clonevoice.ai/audio`, newest first, 20 per page). Match every expected take of this attempt one to one. When shots share a passage, match one take using the first words of the passage. The row's "Created" time must fit this attempt's submit time. A replacement uses the same words, so the time tells attempts apart. Write down when all matched takes first show **Completed**.
 
 **A verified stall** needs all of these:
 
@@ -56,6 +56,6 @@ On the chosen `videoId`:
 1. `videosly_get_video` returns `status: "ready"`.
 2. `videosly_open_video` lists one scene per approved segment, in order, each with the approved script and a length.
 3. Play it. Check that the narration is audible and in the chosen clone, the accepted footage runs through each cut, captions match the words, and there is no unwanted silence, clip sound or frozen frame. A scene much longer than its clip holds the last frame.
-4. For a requested MP4: `mp4Status: "completed"` and the returned `downloadUrl`.
+4. For a requested MP4, check for `mp4Status: "completed"` and the returned `downloadUrl`. If automatic export failed, follow the [one re-render procedure](videosly-mcp-flow.md#deliver-or-render).
 
-If playback cannot be checked, hand it over as work in progress and name the check that is open. Changed wording needs the user's OK again; then fix it on this project and replay the changed scenes.
+If playback cannot be checked, hand it over as work in progress and name the check that is open. Apply only wording changes the user specifies. Check the updated script on the same project and replay the changed scenes.
